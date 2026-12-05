@@ -4,6 +4,10 @@ An Agent Skill that turns a `git diff`, pull request, or multi-repo feature into
 
 When you review unfamiliar or AI-written code, raw diffs show changed lines without system context, behavioral contracts, or infrastructure impact. A comprehension gap report closes that gap. It pulls every code listing straight from `git diff` between pinned commits and fails closed if you omit any changed hunk or test file.
 
+## Demo
+
+[Read the demo report (PDF)](https://fungj.net/assets/strata-lifetime-statistics.pdf) for [Strata PR #2370](https://github.com/Niko1221/Strata/pull/2370). It explains how the proposal keeps usage totals across server restarts.
+
 ## What a Report Contains
 
 Target length is 15 pages or fewer (or 5 pages in short-brief mode):
