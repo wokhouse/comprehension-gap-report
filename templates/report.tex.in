@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{refcount}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\usepackage{titlesec}
+\titleformat{\part}[block]{\normalfont\Large\bfseries}{Part \thepart.}{0.6em}{}
+\titlespacing*{\part}{0pt}{1em}{0.6em}
+\titlespacing*{\section}{0pt}{1.1em}{0.5em}
+\titlespacing*{\subsection}{0pt}{1em}{0.4em}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\emergencystretch=3em
+
+\definecolor{addgreen}{RGB}{20,110,40}
+\definecolor{delred}{RGB}{170,30,30}
+\definecolor{codebg}{RGB}{247,247,247}
+\definecolor{shortbg}{RGB}{226,238,250}
+\definecolor{newbox}{RGB}{220,240,225}
+
+\newcommand{\pagespan}[2]{\ifnum\getpagerefnumber{#1}=\getpagerefnumber{#2}\relax page~\pageref{#1}\else pages~\pageref{#1}--\pageref{#2}\fi}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\ident}[1]{\nolinkurl{#1}}
+\newcommand{\blockmeta}[2]{{\scriptsize\textsf{#1}, #2}\par}
+\newcommand{\facet}[1]{\par\textbf{#1.}}
+\newcommand{\inshort}[1]{\par\noindent\colorbox{shortbg}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{In short.} #1}}\par}
+
+\lstdefinestyle{diff}{
+  basicstyle=\ttfamily\scriptsize, columns=fullflexible, keepspaces=true, breaklines=true,
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space}, backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{black!15}, showstringspaces=false, upquote=true,
+  aboveskip=0.4em, belowskip=0.2em,
+  morecomment=[f][\color{addgreen}][0]{+}, morecomment=[f][\color{delred}][0]{-},
+  literate={–}{{--}}1 {—}{{---}}1 {×}{{$\times$}}1 {→}{{$\to$}}1,
+}
+
+% Syntax-colored diffs (default when Pygments is installed).
+% Each line starts with its number in the new file (blank for a removed line),
+% then a colored mark: + added, - removed, blank context. Removed lines stay plain red.
+\usepackage{fvextra}
+%%HIGHLIGHT%%
+\newcommand{\LineNo}[1]{\makebox[2.1em][r]{\textcolor{gray}{#1}}\hspace{0.6em}}
+\newcommand{\DiffAdd}{\textcolor{addgreen}{+}\,}
+\newcommand{\DiffDel}{\textcolor{delred}{-}\,\color{delred}}
+\newcommand{\DiffCtx}{\phantom{+}\,}
+\fvset{commandchars=\\\{\}, breaklines=true, breakanywhere=true, fontsize=\scriptsize,
+  frame=single, rulecolor=\color{black!15}, framesep=3pt,
+  breaksymbolleft={\tiny\textcolor{gray}{$\hookrightarrow$}}}
+
+\title{\vspace{-2.5em}Comprehension Gap Report: %%TITLE%%\\[0.2em]\normalsize %%SUBTITLE%%}
+\author{%%AUTHOR%%}
+\date{%%DATE%%}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\section*{The change in one paragraph}
+%%SUMMARY%%
+
+\section*{What each part covers}
+%%GUIDE%%
+
+\clearpage
+\part{The system you are changing}\label{ps1}
+%%SYSTEM%%
+\label{pe1}
+
+\part{The changes}\label{ps2}
+%%CHANGES%%
+\label{pe2}
+
+\part{Tests}\label{ps3}
+%%TESTS%%
+\label{pe3}
+
+\part{Evidence and limits}\label{ps4}
+%%EVIDENCE%%
+\label{pe4}
+
+\part{Check your understanding}\label{ps5}
+%%CHECK%%
+\nopagebreak\label{pe5}
+
+\end{document}
